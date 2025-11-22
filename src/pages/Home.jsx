@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 
 const Home = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
 
   // PASTE IMAGE URL HERE (The 3D Machine Illustration)
   const HERO_IMG = "https://guojtaxvmaxpaqpixzhh.supabase.co/storage/v1/object/public/Website_assets/Qualiin_Branding_Assets/Website_Assets/Hero%20image.webp";
@@ -20,7 +21,10 @@ const Home = () => {
             Helping companies to focus on innovation and quality,
             By helping them navigate on A to Z regulations
           </p>
-          <button className="bg-brand-accent text-brand-primary px-8 py-3 rounded-md font-bold text-lg hover:bg-white transition shadow-lg">
+          <button
+            onClick={() => setShowScheduleModal(true)}
+            className="bg-brand-accent text-brand-primary px-8 py-3 rounded-md font-bold text-lg hover:bg-white transition shadow-lg"
+          >
             Schedule a call
           </button>
         </div>
@@ -48,6 +52,41 @@ const Home = () => {
           Coming soon...
         </h2>
       </section>
+
+      {/* SCHEDULE MODAL */}
+      {showScheduleModal && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+          onClick={() => setShowScheduleModal(false)}
+        >
+          <div
+            className="bg-white rounded-lg p-4 relative max-w-md mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowScheduleModal(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl font-bold leading-none"
+            >
+              &times;
+            </button>
+            <h3 className="text-xl font-bold text-brand-primary mb-4 pr-8">
+              Schedule a Call
+            </h3>
+            <iframe
+              src="https://calendar.zoho.in/eventreqForm/zz08021230e82267623a00a6472505c8c0829eb5861c55c25a9798dd489230ec0908778cdb4ea00b57736129c602b634bc732a6846?theme=0&l=en&tz=Asia%2FKolkata"
+              title="Schedule a call"
+              frameBorder="0"
+              scrolling="no"
+              marginWidth="0"
+              marginHeight="0"
+              height="350px"
+              width="432px"
+              allowtransparency="true"
+              className="max-w-full"
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 };
